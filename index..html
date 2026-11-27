@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grozny-Akhmat — матчи и кино</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --card2:#1c2330; --text:#e6edf3; --muted:#8b949e;
+    --green:#3fb950; --accent:#f5c518; --red:#f85149; --border:#30363d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  .container{max-width:1100px;margin:0 auto;padding:0 16px}
+  header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+  .logo span{color:var(--green)}
+  nav a{color:var(--muted);margin-left:20px;font-size:15px}
+  nav a:hover{color:var(--text)}
+  .hero{padding:60px 0 40px;text-align:center;background:linear-gradient(180deg,#10231a 0%,var(--bg) 100%)}
+  .hero h1{font-size:34px;margin-bottom:12px}
+  .hero h1 span{color:var(--green)}
+  .hero p{color:var(--muted);max-width:640px;margin:0 auto 24px}
+  .btn{display:inline-block;padding:12px 28px;border-radius:8px;font-weight:600;cursor:pointer;border:none;font-size:15px}
+  .btn-green{background:var(--green);color:#04240e}
+  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn:hover{filter:brightness(1.1)}
+  section{padding:48px 0}
+  h2{font-size:24px;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:24px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:.2s}
+  .card:hover{border-color:var(--green)}
+  .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+  .tag-live{background:rgba(248,81,73,.15);color:var(--red)}
+  .tag-soon{background:rgba(63,185,80,.15);color:var(--green)}
+  .tag-free{background:rgba(245,197,24,.15);color:var(--accent)}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .watch-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .watch-btns a{font-size:13px;padding:8px 14px;border-radius:6px;border:1px solid var(--border);color:var(--text)}
+  .watch-btns a:hover{border-color:var(--green);color:var(--green)}
+  .price{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+  .price b{font-size:22px;color:var(--accent)}
+  .note{font-size:13px;color:var(--muted);background:var(--card2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:16px 0}
+  footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+  footer a{color:var(--accent)}
+  @media(max-width:640px){.hero h1{font-size:26px} nav{flex-wrap:wrap;gap:8px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">GROZNY-<span>AKHMAT</span></div>
+    <nav>
+      <a href="#matches">Матчи</a>
+      <a href="#subs">Подписки</a>
+      <a href="#cinema">Кино</a>
+      <a href="#about">О сайте</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <h1>Матчи «Ахмата» и лучшие фильмы — <span>в одном месте</span></h1>
+    <p>Мы не показываем трансляции сами — мы подсказываем, где смотреть легально, и помогаем сэкономить на подписках.</p>
+    <a class="btn btn-green" href="#matches">Смотреть матчи</a>
+    <a class="btn btn-outline" href="#subs">Сравнить подписки</a>
+  </div>
+</div>
+
+<section id="matches">
+  <div class="container">
+    <h2>⚽ Где смотреть матчи</h2>
+    <p class="sub">Ближайшие игры и легальные источники трансляций. Обновляйте список перед туром.</p>
+    <div class="grid">
+
+      <div class="card">
+        <span class="tag tag-soon">Следующий матч</span>
+        <h3>«Ахмат» — соперник по туру РПЛ</h3>
+        <p>Дата и время уточняются — следите за анонсом в телеграм-канале. Прямые трансляции РПЛ идут на платных каналах «Матч ТВ».</p>
+        <div class="watch-btns">
+          <a href="https://matchtv.ru" target="_blank">Матч ТВ</a>
+          <a href="https://matchpremier.ru" target="_blank">Матч Премьер</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-live">Кубки и еврокубки</span>
+        <h3>Другие матчи недели</h3>
+        <p>Кубок России, еврокубковые встречи и сборные — расписание трансляций смотрите в теле- и онлайн-программе каналов.</p>
+        <div class="watch-btns">
+          <a href="https://matchtv.ru" target="_blank">Матч ТВ</a>
+          <a href="https://www.sports.ru" target="_blank">Расписание — Sports.ru</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-free">Бесплатно</span>
+        <h3>Обзоры и статистика</h3>
+        <p>Голы, карточки, турнирная таблица РПЛ — всегда в открытом доступе.</p>
+        <div class="watch-btns">
+          <a href="https://www.sports.ru" target="_blank">Sports.ru</a>
+          <a href="https://fc-akhmat.ru" target="_blank">Официальный сайт ФК «Ахмат»</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="note">Важно: трансляции доступны только на официальных источниках с правами показа. Наш сайт — навигатор к ним, а не плеер.</div>
+  </div>
+</section>
+
+<section id="subs" style="background:var(--card2)">
+  <div class="container">
+    <h2>💰 Сравнение подписок</h2>
+    <p class="sub">Ориентировочные цены — проверяйте актуальные на сайтах сервисов перед покупкой.</p>
+    <div class="grid">
+
+      <div class="card">
+        <h3>Кинопоиск</h3>
+        <p>Фильмы, сериалы, спорт, Яндекс Плюс: Музыка, Книги, кэшбэк баллами.</p>
+        <div class="price"><span>от</span><b>~399 ₽/мес</b></div>
+        <div class="watch-btns" style="margin-top:14px"><a href="https://hd.kinopoisk.ru" target="_blank">Оформить</a></div>
+      </div>
+
+      <div class="card">
+        <h3>Okko</h3>
+        <p>Крупный каталог кино и сериалов, аренда новинок, матчи по подписке.</p>
+        <div class="price"><span>от</span><b>~299 ₽/мес</b></div>
+        <div class="watch-btns" style="margin-top:14px"><a href="https://okko.tv" target="_blank">Оформить</a></div>
+      </div>
+
+      <div class="card">
+        <h3>Wink</h3>
+        <p>ТВ-каналы, онлайн-кинотеатр и спортивные пакеты в одном сервисе Ростелекома.</p>
+        <div class="price"><span>от</span><b>~199 ₽/мес</b></div>
+        <div class="watch-btns" style="margin-top:14px"><a href="https://wink.ru" target="_blank">Оформить</a></div>
+      </div>
+
+      <div class="card">
+        <h3>START</h3>
+        <p>Авторские сериалы и кино, дешевле большинства конкурентов.</p>
+        <div class="price"><span>от</span><b>~199 ₽/мес</b></div>
+        <div class="watch-btns" style="margin-top:14px"><a href="https://start.ru" target="_blank">Оформить</a></div>
+      </div>
+
+    </div>
+    <div class="note">Совет: почти у каждого сервиса есть пробный период или скидка за годовую оплату — перед выбором загляните в наш телеграм-канал, там публикуем актуальные промокоды.</div>
+  </div>
+</section>
+
+<section id="cinema">
+  <div class="container">
+    <h2>🎬 Что посмотреть</h2>
+    <p class="sub">Подборки и новинки — с переходом в легальные онлайн-кинотеатры. Раздел пополняется.</p>
+    <div class="grid">
+      <div class="card"><h3>Новинки недели</h3><p>Свежие премьеры онлайн-кинотеатров — смотрите в разделах «Новинки» на сервисах выше.</p></div>
+      <div class="card"><h3>Спортивные фильмы</h3><p>Кино для футбольных вечеров без матча: драмы о футболе, легендарные матчи в записи.</p></div>
+      <div class="card"><h3>Семейный вечер</h3><p>Анимация и фильмы для всей семьи — ищите в каталогах Кинопоиска и Okko.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--card2)">
+  <div class="container" style="text-align:center">
+    <h2>О сайте Grozny-Akhmat</h2>
+    <p class="sub" style="max-width:640px;margin:0 auto 20px">Местный проект для болельщиков «Ахмата» и любителей кино из Грозного и Чечни. Мы объединяем расписание матчей, легальные источники трансляций и выгодные подписки. Сайт молод — развивайте его вместе с нами.</p>
+    <a class="btn btn-green" href="https://t.me/" target="_blank">Наш телеграм-канал (подключите свой)</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><b>Grozny-Akhmat</b> · Грозный, 2026</p>
+    <p>Сайт не транслирует и не хранит видео: все ссылки ведут на официальные сервисы правообладателей. Цены ориентировочные.</p>
+  </div>
+</footer>
+
+</body>
+</html>
