@@ -180,5 +180,37 @@
   </div>
 </footer>
 
+</body><section id="news" style="max-width:700px;margin:40px auto;padding:0 16px;color:#eee;font-family:sans-serif">
+  <h2 style="color:#4ade80">📰 Новости Чечни и России</h2>
+  <p style="color:#999">Обновляется автоматически. Нажмите на заголовок, чтобы читать целиком.</p>
+  <div id="chechnya"><h3 style="color:#fff">Чечня</h3><p>Загружаем…</p></div>
+  <div id="rossiya"><h3 style="color:#fff">Россия</h3><p>Загружаем…</p></div>
+</section>
+
+<script>
+function loadFeed(feedUrl, boxId) {
+  var api = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feedUrl);
+  fetch(api)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var box = document.getElementById(boxId);
+      if (!data.items || !data.items.length) { box.innerHTML = "<p>Новости временно недоступны</p>"; return; }
+      var html = "<ul style='list-style:none;padding:0'>";
+      data.items.slice(0, 8).forEach(function(item) {
+        var t = new Date(item.pubDate);
+        var time = isNaN(t) ? "" : (" " + ("0"+t.getHours()).slice(-2) + ":" + ("0"+t.getMinutes()).slice(-2));
+        html += "<li style='margin:12px 0;padding:12px;border:1px solid #333;border-radius:10px'>"
+              + "<a href='" + item.link + "' target='_blank' style='color:#4ade80;text-decoration:none;font-weight:bold'>"
+              + item.title + "</a><span style='color:#888;font-size:13px'>" + time + "</span></li>";
+      });
+      box.innerHTML = html + "</ul>";
+    })
+    .catch(function() {
+      document.getElementById(boxId).innerHTML = "<p>Новости временно недоступны</p>";
+    });
+}
+loadFeed("https://www.grozny-inform.ru/feeds/rss/", "chechnya");
+loadFeed("https://ria.ru/export/rss2/index.xml", "rossiya");
+</script>
 </body>
 </html>
