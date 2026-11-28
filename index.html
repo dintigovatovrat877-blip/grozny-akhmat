@@ -271,4 +271,39 @@ loadFeed("https://ria.ru/export/rss2/index.xml", "rossiya");
 </style>
 
 </body>
+  <div id="predict" data-match="akhmat-spartak-2026-11-29" style="max-width:600px;margin:20px auto;padding:16px;border:1px solid #22c55e;border-radius:12px">
+  <h3>Твой прогноз на матч</h3>
+  <input type="number" id="p1" min="0" max="9" value="1" style="width:50px"> :
+  <input type="number" id="p2" min="0" max="9" value="1" style="width:50px">
+  <button onclick="savePrediction()">Сохранить</button>
+  <p id="predict-msg" style="color:#4ade80"></p>
+</div>
+
+<button id="theme-btn" onclick="toggleTheme()" style="position:fixed;top:10px;right:10px;z-index:99">☀️</button>
+
+<button onclick="sharePage()">Поделиться</button>
+
+<script>
+function savePrediction() {
+  const box = document.getElementById('predict');
+  const key = 'pred_' + box.dataset.match;
+  const val = document.getElementById('p1').value + ':' + document.getElementById('p2').value;
+  localStorage.setItem(key, val);
+  document.getElementById('predict-msg').textContent = 'Готово! Прогноз: ' + val;
+}
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+function sharePage() {
+  if (navigator.share) {
+    navigator.share({ title: document.title, url: location.href });
+  } else {
+    navigator.clipboard.writeText(location.href);
+    alert('Ссылка скопирована');
+  }
+}
+if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
+</script>
+
 </html>
