@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Прогнозы любителей — Grozny-Akhmat</title>
+<style>
+  body{font-family:system-ui;background:#0b0f0c;color:#e5e5e5;max-width:600px;margin:0 auto;padding:16px}
+  h1,h2{color:#4ade80}
+  input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #2a3a2e;background:#1a1f1b;color:#fff;box-sizing:border-box}
+  button{background:#22c55e;color:#0b0f0c;border:none;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{border:1px solid #2a3a2e;padding:8px;text-align:left;font-size:14px}
+  th{color:#4ade80}
+  a{color:#4ade80}
+</style>
+</head>
+<body>
+<a href="/">← На главную</a>
+<h1>Прогнозы любителей ЧР 🐺</h1>
+<p>Оставь свой прогноз на ближайший матч «Ахмата». Лучшие попадут в таблицу ниже!</p>
+
+<form action="https://formspree.io/f/xoedzjgp" method="POST">
+  <label>Ник или имя<br><input type="text" name="Ник" required></label><br><br>
+  <label>Счёт (например, 2:1)<br><input type="text" name="Счёт" required placeholder="2:1"></label><br><br>
+  <label>Почему такой счёт (необязательно)<br><textarea name="Комментарий" rows="3"></textarea></label><br>
+  <button type="submit">Отправить прогноз</button>
+</form>
+
+<hr style="border-color:#2a3a2e">
+<h2>Прогнозы недели</h2>
+<table>
+  <tr><th>Ник</th><th>Счёт</th><th>Итог</th></tr>
+  <tr><td>Твой ник</td><td>2:1</td><td>—</td></tr>
+</table>
+<p style="color:#71717a">Таблицу обновляю после каждого матча. Угадал точный счёт — ✓ в графе «Итог».</p>
+</body>
+</html>
